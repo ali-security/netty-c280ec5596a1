@@ -1409,6 +1409,15 @@
                   <new>interface org.jboss.marshalling.UnmarshallingObjectInputFilter</new>
                   <justification>We need to build with upgraded JBoss Marshalling version. Otherwise, testsuite-jpms won't compile.</justification>
                 </item>
+                <item>
+                  <ignore>true</ignore>
+                  <code>java.method.finalMethodAddedToNonFinalClass</code>
+                  <classQualifiedName>io.netty.handler.codec.http.HttpObjectDecoder</classQualifiedName>
+                  <justification>HttpObjectDecoder.clearContentLength() is intentionally final so that subclasses
+                   overriding handleTransferEncodingChunkedWithContentLength(HttpMessage) cannot weaken the RFC 9112
+                   Transfer-Encoding handling.
+                  </justification>
+                </item>
               </differences>
             </revapi.differences>
           </analysisConfiguration>
